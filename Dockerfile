@@ -15,6 +15,6 @@ RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
 COPY server ./server
 RUN mkdir -p /data
-VOLUME /data
+# Railway: do NOT use VOLUME here — add a Volume in the Railway dashboard mounted at /data
 EXPOSE 8080
 CMD ["node", "server/index.mjs"]

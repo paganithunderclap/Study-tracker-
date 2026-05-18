@@ -48,6 +48,8 @@ In your Railway service → **Variables**:
 
 Without a volume, study data is **lost on every redeploy**.
 
+**Do not use `VOLUME` in Dockerfile** — Railway rejects it. Use the dashboard instead.
+
 1. Service → **Volumes** → **Add Volume**
 2. Mount path: `/data`
 3. Size: 1 GB is enough
