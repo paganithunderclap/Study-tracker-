@@ -1,0 +1,58 @@
+[
+  {
+    "id": "aeon",
+    "name": "Aeon Magazine",
+    "section": "varc",
+    "url": "https://aeon.co/",
+    "linkPattern": "aeon.co"
+  },
+  {
+    "id": "aeon-essays",
+    "name": "Aeon Essays",
+    "section": "varc",
+    "url": "https://aeon.co/essays",
+    "linkPattern": "aeon.co"
+  },
+  {
+    "id": "catking-varc",
+    "name": "CATKing VARC",
+    "section": "varc",
+    "url": "https://catking.in/category/varc/",
+    "linkPattern": "catking.in"
+  },
+  {
+    "id": "2iim-dilr",
+    "name": "2IIM DILR",
+    "section": "dilr",
+    "url": "https://2iim.com/cat-dilr/",
+    "linkPattern": "2iim.com"
+  },
+  {
+    "id": "cracku-dilr",
+    "name": "Cracku DILR",
+    "section": "dilr",
+    "url": "https://cracku.in/cat-dilr",
+    "linkPattern": "cracku.in"
+  },
+  {
+    "id": "handakafunda-dilr",
+    "name": "Handa Ka Funda DILR",
+    "section": "dilr",
+    "url": "https://www.handakafunda.com/cat-dilr/",
+    "linkPattern": "handakafunda.com"
+  },
+  {
+    "id": "2iim-qa",
+    "name": "2IIM QA",
+    "section": "qa",
+    "url": "https://2iim.com/cat-quant/",
+    "linkPattern": "2iim.com"
+  },
+  {
+    "id": "cracku-qa",
+    "name": "Cracku QA",
+    "section": "qa",
+    "url": "https://cracku.in/cat-quantitative-aptitude",
+    "linkPattern": "cracku.in"
+  }
+]
