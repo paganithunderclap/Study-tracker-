@@ -79,4 +79,4 @@ Edit `server/data/sources.json` — add URL, section (`varc` | `dilr` | `qa`), a
 
 ## License
 
-Private — for personal CAT prep use.
+MIT — see [LICENSE](LICENSE).
