@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { DailyUpdatePanel } from './components/DailyUpdatePanel'
 import { DilrProgressPanel } from './components/DilrProgressPanel'
-import { IdentitySetup } from './components/IdentitySetup'
+import { HomeDashboard } from './components/HomeDashboard'
+import { LandingPage } from './components/LandingPage'
 import { LogSessionForm } from './components/LogSessionForm'
 import { OverviewPanel } from './components/OverviewPanel'
 import { ProfilePanel } from './components/ProfilePanel'
@@ -12,6 +13,7 @@ import { useIdentity } from './hooks/useIdentity'
 import { useTracker } from './hooks/useTracker'
 
 type Tab =
+  | 'home'
   | 'overview'
   | 'dilr'
   | 'topics'
@@ -37,34 +39,55 @@ export default function App() {
     pushToServer,
   } = useTracker()
 
-  const [tab, setTab] = useState<Tab>('overview')
+  const [tab, setTab] = useState<Tab>('home')
 
   if (needsSetup || myUserId === null) {
-    return <IdentitySetup users={state.users} onSelect={setMyUserId} />
+    return <LandingPage users={state.users} onSelect={setMyUserId} />
   }
 
   const me = myUserId
 
+  const navItems: [Tab, string][] = [
+    ['home', 'Home'],
+    ['overview', 'Overview'],
+    ['dilr', 'DILR'],
+    ['topics', 'By topic'],
+    ['daily', 'Daily'],
+    ['resources', 'Resources'],
+    ['log', 'Log'],
+    ['history', 'History'],
+    ['profile', 'Profile'],
+  ]
+
   return (
     <div className="app">
       <div className="app-glow" />
+      <div className="app-glow app-glow-2" />
 
       <div className="container">
-        <header className="header">
+        <header className="header animate-in">
           <div className="header-row">
             <div>
               <p className="badge">CAT 2026 Prep</p>
               <h1 className="title">Study Tracker</h1>
               <p className="subtitle">
-                Logged in as <strong>{state.users[me].name}</strong> — track hours, DILR
-                progress &amp; daily updates with your partner.
+                <span className="user-pill" style={{ borderColor: me === 'you' ? '#6366f1' : '#ec4899' }}>
+                  {state.users[me].name}
+                </span>
+                {' · '}
+                vs {state.users[me === 'you' ? 'friend' : 'you'].name}
               </p>
             </div>
 
             <div className="header-actions">
               <div className="btn-row">
-                <button type="button" className="btn" onClick={pullFromServer} disabled={syncing}>
-                  {syncing ? 'Syncing…' : 'Refresh'}
+                <button
+                  type="button"
+                  className={`btn sync-btn${syncing ? ' syncing' : ''}`}
+                  onClick={pullFromServer}
+                  disabled={syncing}
+                >
+                  {syncing ? 'Syncing…' : '↻ Refresh'}
                 </button>
                 <button type="button" className="btn btn-primary" onClick={pushToServer} disabled={syncing}>
                   Push sync
@@ -76,7 +99,7 @@ export default function App() {
                 ) : lastSynced ? (
                   `Synced ${lastSynced.toLocaleTimeString()}`
                 ) : (
-                  'Local + shared sync'
+                  'Connected'
                 )}
               </p>
             </div>
@@ -84,18 +107,7 @@ export default function App() {
         </header>
 
         <nav className="nav">
-          {(
-            [
-              ['overview', 'Overview'],
-              ['dilr', 'DILR'],
-              ['topics', 'By topic'],
-              ['daily', 'Daily update'],
-              ['resources', 'Resources'],
-              ['log', 'Log session'],
-              ['history', 'History'],
-              ['profile', 'Profile'],
-            ] as const
-          ).map(([id, label]) => (
+          {navItems.map(([id, label]) => (
             <button
               key={id}
               type="button"
@@ -107,7 +119,14 @@ export default function App() {
           ))}
         </nav>
 
-        <main className="main">
+        <main className={`main tab-panel${tab ? ` tab-${tab}` : ''}`} key={tab}>
+          {tab === 'home' && (
+            <HomeDashboard
+              myUserId={me}
+              state={state}
+              onNavigate={(t) => setTab(t as Tab)}
+            />
+          )}
           {tab === 'overview' && (
             <OverviewPanel sessions={state.sessions} users={state.users} />
           )}
@@ -128,11 +147,7 @@ export default function App() {
           )}
           {tab === 'resources' && <ResourceLinksPanel />}
           {tab === 'log' && (
-            <LogSessionForm
-              myUserId={me}
-              users={state.users}
-              onSubmit={addSession}
-            />
+            <LogSessionForm myUserId={me} users={state.users} onSubmit={addSession} />
           )}
           {tab === 'history' && (
             <SessionHistory
@@ -152,8 +167,7 @@ export default function App() {
         </main>
 
         <footer className="footer">
-          Data: server <code>tracker.json</code> + browser cache. See{' '}
-          <code>docs/ARCHITECTURE.md</code> for hosting.
+          Hosted on Railway? Set <code>DATA_DIR=/data</code> and attach a volume.
         </footer>
       </div>
     </div>

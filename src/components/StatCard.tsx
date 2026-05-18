@@ -7,7 +7,7 @@ interface StatCardProps {
 
 export function StatCard({ label, value, sub, accent = '#6366f1' }: StatCardProps) {
   return (
-    <div className="stat-card">
+    <div className="stat-card interactive-card">
       <p className="stat-label">{label}</p>
       <p className="stat-value" style={{ color: accent }}>
         {value}

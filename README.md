@@ -35,7 +35,7 @@ npm start
 
 Default port: **8080** (override with `PORT`).
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See [docs/RAILWAY.md](docs/RAILWAY.md) (Railway step-by-step), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Where data is stored
 
